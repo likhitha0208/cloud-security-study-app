@@ -1,8 +1,8 @@
-# Cloud security study app
+﻿# Cloud security study app
 
 My learning guide and progress tracker for cloud engineering, cloud security and application security.
 
-**Live site:** https://YOUR-GITHUB-USERNAME.github.io/cloud-security-study-app/
+**Live site:** https://likhitha0208.github.io/cloud-security-study-app/
 
 ## What's inside
 - 8 learning phases with topics to tick off and a progress bar for each phase
