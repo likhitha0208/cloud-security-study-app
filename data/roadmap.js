@@ -13,21 +13,21 @@ window.TT=[
 
 window.PJ=[
 ["Beginner: prove one skill at a time",[
-["B1 · Hardened static site","S3 and CloudFront with Origin Access Control, HTTPS, security headers, access logs","Phases 0–1 · free tier"],
-["B2 · IAM least-privilege lab","Roles for 3 job types, MFA, the policy simulator, Access Analyzer; a write-up on why each permission exists","Phase 1 · free"],
-["B3 · VPC security scanner (built)","Polish it: add tests, a README with a diagram, and Security Hub output","Phase 1 · free"],
+["B1 · Hardened static site","S3 and CloudFront with Origin Access Control, HTTPS, security headers, access logs","Phases 0–2 · free tier"],
+["B2 · IAM least-privilege lab","Roles for 3 job types, MFA, the policy simulator, Access Analyzer; a write-up on why each permission exists","Phase 2 · free"],
+["B3 · VPC security scanner (built)","Polish it: add tests, a README with a diagram, and Security Hub output","Phase 2 · free"],
 ["B4 · Linux CIS hardening script","Python checks against CIS controls with a pass/fail report","Phase 0 · free tier"]]],
 ["Intermediate: connect services into working systems",[
-["I1 · Secure Terraform foundation","Remote state, modules, GitHub OIDC, Checkov in pull requests","Phase 1 · free"],
-["I2 · Secure 3-tier web app","CloudFront, WAF, ALB, private EC2/ECS, Multi-AZ RDS, Secrets Manager, KMS; failover tested and measured","Phase 2 · a few dollars"],
-["I3 · Auto-remediation engine","Config rules and EventBridge trigger Lambda fixes, Slack alerts, audit trail","Phase 2 · free tier"],
-["I4 · DevSecOps pipeline","Semgrep, Gitleaks, Trivy, ZAP baseline, SBOM, cosign signing, deploy to ECS Fargate","Phase 4 · a few dollars"],
-["I5 · Detection lab","CloudTrail into Athena, 10 detections mapped to MITRE, GuardDuty to Slack, attacks simulated with Stratus Red Team","Phase 6 · a few dollars"],
-["I6 · Multi-cloud posture scan","Prowler across AWS, Azure and GCP, findings merged into one report with fixes for the top risks","Phase 7 · free"]]],
+["I1 · Secure Terraform foundation","Remote state, modules, GitHub OIDC, Checkov in pull requests","Phase 2 · free"],
+["I2 · Secure 3-tier web app","CloudFront, WAF, ALB, private EC2/ECS, Multi-AZ RDS, Secrets Manager, KMS; failover tested and measured","Phase 3 · a few dollars"],
+["I3 · Auto-remediation engine","Config rules and EventBridge trigger Lambda fixes, Slack alerts, audit trail","Phase 3 · free tier"],
+["I4 · DevSecOps pipeline","Semgrep, Gitleaks, Trivy, ZAP baseline, SBOM, cosign signing, deploy to ECS Fargate","Phase 5 · a few dollars"],
+["I5 · Detection lab","CloudTrail into Athena, 10 detections mapped to MITRE, GuardDuty to Slack, attacks simulated with Stratus Red Team","Phase 7 · a few dollars"],
+["I6 · Multi-cloud posture scan","Prowler across AWS, Azure and GCP, findings merged into one report with fixes for the top risks","Phase 8 · free"]]],
 ["Advanced: production-grade builds that become parts of Bastion",[
-["A1 · Multi-account landing zone","Organizations, SCPs, Identity Center, central log archive and security account, CIS conformance pack","Phases 2 and 9"],
-["A2 · Secure EKS platform","RBAC, Pod Security, Kyverno verifying signed images, Falco, IRSA","Phases 5 and 9 · run for hours, then destroy"],
-["A3 · AI triage and SOAR","Step Functions playbooks plus an LLM that summarises findings and proposes actions for human approval","Phases 8 and 9"]]]
+["A1 · Multi-account landing zone","Organizations, SCPs, Identity Center, central log archive and security account, CIS conformance pack","Phases 3 and 11"],
+["A2 · Secure EKS platform","RBAC, Pod Security, Kyverno verifying signed images, Falco, IRSA","Phases 6 and 11 · run for hours, then destroy"],
+["A3 · AI triage and SOAR","Step Functions playbooks plus an LLM that summarises findings and proposes actions for human approval","Phases 9 and 11"]]]
 ];
 
 window.MG=[

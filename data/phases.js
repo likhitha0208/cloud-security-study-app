@@ -17,6 +17,21 @@ window.PHASES = [
   ]
 },
 {
+  "n": "Networking concepts",
+  "intro": "Networking in depth, because every cloud attack and defence travels over a network: models, addressing, routing, network security devices, VPNs and network attacks.",
+  "project": "Design and document a subnet plan for a 3-tier app, then capture and explain its traffic with Wireshark",
+  "cert": "Optional: CompTIA Network+ (your CCNA-level knowledge covers much of it)",
+  "done": "You can subnet in your head and explain how a packet gets from a browser to a server in a private subnet",
+  "topics": [
+    ["n-osi", "The OSI and TCP/IP models"],
+    ["n-subnet", "IP addressing, subnetting and CIDR"],
+    ["n-routing", "Routing and switching: VLANs, OSPF and BGP"],
+    ["n-devices", "Firewalls, IDS/IPS, proxies and load balancers"],
+    ["n-vpn", "VPNs: IPsec, SSL VPN and WireGuard"],
+    ["n-attacks", "Network attacks and defences"]
+  ]
+},
+{
   "n": "AWS cloud engineering",
   "intro": "How AWS works and how to build on it properly: identity, networks, compute, storage, databases, serverless and infrastructure as code.",
   "project": "Build a 3-tier VPC app with Terraform, deployed by GitHub Actions using OIDC (no stored keys)",
@@ -144,6 +159,19 @@ window.PHASES = [
     ["ai-secure", "Securing AI workloads on AWS"],
     ["ai-forsec", "Using AI in security work"],
     ["ai-gov", "AI governance and responsible use"]
+  ]
+},
+{
+  "n": "Cloud security projects",
+  "intro": "Full build guides for portfolio projects: what you build, why companies care, the architecture, step-by-step build, testing, clean-up and the interview questions each project prepares you for.",
+  "project": "Each guide here is a project",
+  "cert": "A GitHub repo with a README, diagram and write-up for each project",
+  "done": "Each project is public on GitHub and you can explain every design choice",
+  "topics": [
+    ["p-static", "Project: hardened static website on S3 and CloudFront"],
+    ["p-iam", "Project: IAM least-privilege lab"],
+    ["p-scanner", "Project: VPC security scanner"],
+    ["p-linux", "Project: Linux CIS hardening script"]
   ]
 },
 {
