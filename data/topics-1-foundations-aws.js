@@ -2622,6 +2622,10 @@ Object.assign(window.TOPICS = window.TOPICS || {}, {
       },
       "**Drift** is when real infrastructure differs from code because someone changed it in the console. `terraform plan` reveals drift; regular plan jobs in CI can alert on it. Fix drift by updating code, not by more console clicks.",
       {
+        "h": "Structuring code for many environments"
+      },
+      "Real projects have development, staging and production, often in separate AWS accounts. A common, safe pattern is one folder (or one state file) per environment that calls the same shared modules with different variables, and a separate pipeline role in each account. This keeps the blast radius small: a mistake in development state cannot destroy production. Terraform workspaces can also hold several states for one configuration, but separate folders and accounts make it clearer which environment you are changing. Tag every resource with owner, environment and data classification through the provider default_tags block, so security tools and cost reports can tell resources apart.",
+      {
         "h": "Supply chain and common mistakes"
       },
       "Providers and public modules are code you run with admin-level cloud credentials. Pin versions, commit the `.terraform.lock.hcl` file (it records provider checksums), and prefer official or verified modules you have read. Other common mistakes: running Terraform with long-lived admin access keys on laptops, one giant state file for everything (a bad apply can touch all of it), applying without reading the plan, hard-coding account IDs and secrets, and using `terraform destroy` against the wrong workspace. AI assistants write Terraform well, but they often produce outdated arguments (for example the old inline `acl` on `aws_s3_bucket`) or permissive defaults, so always run `plan` and a scanner on their output."
@@ -2792,6 +2796,7 @@ Object.assign(window.TOPICS = window.TOPICS || {}, {
         "code": "name: deploy\non:\n  push:\n    branches: [main]\npermissions:\n  id-token: write   # allow requesting the OIDC token\n  contents: read\njobs:\n  apply:\n    runs-on: ubuntu-latest\n    environment: production   # requires approval if configured\n    steps:\n      - uses: actions/checkout@<full-commit-sha>\n      - uses: aws-actions/configure-aws-credentials@<full-commit-sha>\n        with:\n          role-to-assume: arn:aws:iam::123456789012:role/gha-shop-deploy\n          aws-region: ap-south-1\n      - run: terraform init && terraform apply -auto-approve",
         "lang": "yaml"
       },
+      "Compare this with the old pattern. A stored access key is valid until someone rotates it, works from anywhere in the world, and is copied into every repository and fork setting that needs it. If it leaks through a log, a malicious dependency or a former employee, nothing ties its use back to a pipeline run. With OIDC there is nothing to steal at rest: each credential is minted for one run, expires quickly, and CloudTrail records the AssumeRoleWithWebIdentity call with the repository and run details in the token claims, so every deployment can be traced back to a commit and the person who approved it. AWS also supports the same federation for other OIDC providers, and IAM Roles Anywhere covers workloads outside the cloud that use X.509 certificates instead.",
       {
         "h": "Hardening the workflow"
       },
