@@ -3,79 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cloud security engineer roadmap</title>
+<title>Cloud security study guide</title>
+<meta name="description" content="A learning guide and progress tracker for cloud engineering, cloud security and application security: explained topics, key terms, labs, resources and self-checks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="css/style.css">
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<header class="top">
-<div class="in">
-<div>
-<h1>Cloud security engineer roadmap</h1>
-<p>A learning guide across cloud engineering, cloud security and application security, from foundations to the way security work runs inside a company. Learn the theory, do the lab, tick the topic.</p>
-<div class="ov"><b id="pc">0%</b><span id="pcs">of all topics complete</span></div>
-<div class="tb"><button id="exp" type="button">Export progress</button><button id="impb" type="button">Import progress</button><input id="imp" type="file" accept=".json,application/json"><span class="msg" id="msg" role="status"></span></div>
-</div>
-<div class="board" aria-label="Progress by phase">
-<h3>Progress by phase</h3>
-<div id="bd"></div>
-</div>
-</div>
+<header class="bar">
+<a class="brand" href="#home">Cloud security study guide</a>
+<div class="barp" title="Overall progress"><div class="bt"><i id="barfill"></i></div><span id="barpc">0%</span></div>
+<button class="menu" id="menub" type="button" aria-controls="side" aria-expanded="false">Menu</button>
 </header>
 
 <div class="wrap">
-<aside><nav aria-label="Sections">
-<a href="#phases">Learning phases</a><a href="#tools">Tools matrix</a><a href="#projects">Projects</a><a href="#mega">Mega project</a><a href="#corporate">Corporate workflow</a><a href="#interview">Interview prep</a>
-</nav></aside>
-
-<main>
-<section id="phases">
-<h2>Learning phases</h2>
-<p class="sub">Eight phases. Tick a topic when you can explain it and have done it hands-on. Your progress is saved in this browser.</p>
-<div id="ph"></div>
-</section>
-
-<section id="tools">
-<h2>Tools matrix</h2>
-<p class="sub">Learn each concept once, then map it across the traditional tools enterprises still run, the current tools teams use today, and the AI tools now arriving.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Area</th><th>Traditional</th><th>Current, learn hands-on</th><th>AI-era</th></tr></thead><tbody id="tt"></tbody></table></div>
-</section>
-
-<section id="projects">
-<h2>Projects</h2>
-<p class="sub">Each level reuses the one before it. The advanced builds become parts of the mega project.</p>
-<div id="pj"></div>
-</section>
-
-<section id="mega">
-<h2>Mega project: Bastion</h2>
-<p>A secure multi-account platform for a sample payments app, where every tool from the roadmap has a job. You build the landing zone, the pipeline, the detections and the response playbooks, then attack it yourself and write the incident report.</p>
-<div class="stk" id="mg"></div>
-<p style="margin-top:18px"><strong>Deliverables:</strong> Terraform monorepo, architecture diagram, STRIDE threat model, 10+ detections mapped to MITRE ATT&amp;CK, 3 response playbooks, a red-team report with a fix for each finding, compliance score before and after, and a 10-minute demo video.</p>
-<div class="note"><strong>Cost:</strong> most of this fits the AWS free tier and the Azure and GCP free credits, but EKS (about $0.10 an hour for the control plane), NAT gateways and OpenSearch do not. Use a separate sandbox account with a $10 AWS Budget alarm, run expensive parts for a few hours, record the demo, then destroy them with Terraform. Never use an employer's account.</div>
-</section>
-
-<section id="corporate">
-<h2>Corporate workflow</h2>
-<p class="sub">How a security change moves through a company. You will practise each step with your own projects.</p>
-<ol class="flow" id="fl"></ol>
-<p style="margin-top:16px">Documents to practise: design doc, risk register entry, change request, incident timeline, RCA/postmortem and audit evidence pack. Metrics to know: MTTD, MTTR, vulnerability SLA by severity, and the percentage of accounts compliant with CIS.</p>
-</section>
-
-<section id="interview">
-<h2>Interview prep</h2>
-<p class="sub">About 300 questions in seven rounds. Two examples from each are shown here.</p>
-<div class="iv" id="iv"></div>
-</section>
-
-</main>
+<aside id="side" aria-label="Navigation">
+<div class="srch"><label for="q">Search topics and terms</label><input id="q" type="search" placeholder="e.g. IAM, XSS, KMS" autocomplete="off"><div id="qr" class="qr"></div></div>
+<nav id="nav"></nav>
+</aside>
+<main id="main" tabindex="-1"></main>
 </div>
 
-<footer><div>Learning guide. No dates: go at your own pace and let the tracker show where you are.</div></footer>
+<footer><div>Learning guide. Go at your own pace; progress is saved in this browser. Use Export on the home page to back it up.</div></footer>
 
+<script src="data/phases.js"></script>
+<script src="data/topics-1-foundations-aws.js"></script>
+<script src="data/topics-2-awssec-appsec.js"></script>
+<script src="data/topics-3-containers.js"></script>
+<script src="data/topics-4-detect-multicloud.js"></script>
+<script src="data/topics-5-ai-corporate.js"></script>
 <script src="data/roadmap.js"></script>
 <script src="js/app.js"></script>
 </body>
