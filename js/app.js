@@ -7,7 +7,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Inline formatting allowed in content: `code` and **bold**
 const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-const safeUrl = u => /^https:\/\//.test(u) ? esc(u) : '#';
+const safeUrl = u => /^https?:\/\//.test(u) ? esc(u) : '#';
 
 // Flat topic list in learning order
 const ALL = PH.flatMap((p, pi) => p.topics.map(([id, title]) => ({id, title, pi})));
