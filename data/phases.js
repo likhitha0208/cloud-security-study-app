@@ -8,11 +8,21 @@ window.PHASES = [
   "cert": "CompTIA Security+",
   "done": "You can explain a TLS handshake and harden a Linux server from memory",
   "topics": [
-    ["f-linux", "Linux administration"],
+    ["l-shell", "Linux basics: shell, files and editors"],
+    ["l-text", "Linux text tools: pipes, grep and logs"],
+    ["l-users", "Linux users, groups and permissions"],
+    ["l-process", "Linux processes, services and cron"],
+    ["l-storage", "Linux packages, disks and memory"],
+    ["l-net", "Linux networking and troubleshooting"],
+    ["f-linux", "Linux administration and hardening"],
     ["f-network", "Networking: TCP/IP, DNS and HTTP"],
     ["f-crypto", "Cryptography and TLS"],
     ["f-scripting", "Python and Bash for automation"],
-    ["f-git", "Git and GitHub"],
+    ["g-start", "Git basics: your first commits"],
+    ["g-branch", "Git branches, merging and conflicts"],
+    ["g-remote", "GitHub: push, pull and pull requests"],
+    ["g-undo", "Git: undoing mistakes"],
+    ["f-git", "Git security: secrets and protected branches"],
     ["f-secfund", "Security fundamentals"]
   ]
 },
